@@ -1,0 +1,132 @@
+:root{
+  --plum:#3b0f2e;
+  --plum-soft:#52203f;
+  --white:#ffffff;
+  --ink:#2a1024;
+  --blush:#efe4ec;
+--font-head:'Playfair Display',Georgia,serif;
+--font-body:'Plus Jakarta Sans',Arial,sans-serif;
+--grad:linear-gradient(135deg,#3b0f2e 0%,#6a2160 55%,#8e3a86 100%);
+--grad-soft:linear-gradient(135deg,#52203f 0%,#7d2f73 60%,#a04a97 100%);
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{height:100%}
+body{font-family:var(--font-body);color:var(--ink);overflow:hidden;
+  background-color:#fff;
+  background-image:radial-gradient(rgba(59,15,46,.14) 1.5px,transparent 1.5px);
+  background-size:24px 24px}
+.cover h1,.page-title,.thanks h2,.detail h2,.detail h3,.card h3,.act h3{font-family:var(--font-head)}
+
+/* ===== Kerangka: header - isi - footer ===== */
+.app{height:100vh;display:flex;flex-direction:column}
+.topbar{background:var(--grad);color:var(--white);display:flex;justify-content:space-between;
+  align-items:center;height:72px;padding:0 48px;font-size:16px;font-weight:700;letter-spacing:1px;flex-shrink:0}
+main{flex:1;overflow-y:auto;position:relative}
+.page{display:none;min-height:100%;padding:36px 32px}
+.page.active{display:flex;flex-direction:column;align-items:center;justify-content:center;animation:fade .6s ease}
+.page.detail.active{display:block}
+@keyframes fade{from{opacity:0}to{opacity:1}}
+
+/* ===== Footer navigasi ===== */
+.footer{background:transparent;padding:14px 32px;display:grid;grid-template-columns:1fr auto 1fr;
+  align-items:center;flex-shrink:0}
+.footer.hidden{display:none}
+.nav-btn{font-family:inherit;font-weight:700;font-size:12px;background:var(--grad);color:var(--white);
+  border:0;border-radius:8px;padding:9px 18px;cursor:pointer;transition:transform .2s,background .2s}
+.nav-btn:hover{transform:translateY(-2px);background:var(--grad-soft)}
+.nav-btn.back{justify-self:start}
+.nav-btn.next{justify-self:end}
+.nav-btn.off{visibility:hidden}
+.nav-btn .arrow{display:inline-block;transition:transform .25s}
+.nav-btn.next:hover .arrow{transform:translateX(5px)}
+.nav-btn.back:hover .arrow{transform:translateX(-5px)}
+.dots{display:flex;align-items:center;gap:0}
+.dot{width:30px;height:30px;border-radius:50%;border:2px solid var(--plum);background:var(--white);
+  color:var(--plum);font-family:inherit;font-weight:700;font-size:12px;cursor:pointer;
+  position:relative;margin:0 14px;transition:background .2s,color .2s}
+.dot:not(:last-child)::after{content:"";position:absolute;left:100%;top:50%;width:28px;height:2px;background:var(--plum)}
+.dot:hover{background:var(--blush)}
+.dot.current{background:var(--grad);color:var(--white);cursor:default}
+
+/* ===== Halaman 1: Cover ===== */
+.cover{text-align:center;max-width:640px}
+.cover h1{font-size:clamp(18px,2.6vw,26px);font-weight:800;color:var(--plum);line-height:1.4}
+.cover .logo{width:150px;height:150px;object-fit:contain;margin:26px auto}
+.cover .by{font-weight:700;margin-bottom:10px}
+.cover .biodata{display:inline-block;text-align:left;font-weight:600;font-size:15px;line-height:1.8}
+.cover .biodata span{display:inline-block;min-width:60px}
+
+/* ===== Judul halaman ===== */
+.page-title{font-size:clamp(16px,2.2vw,22px);font-weight:800;color:var(--plum);text-align:center;
+  line-height:1.45;margin-bottom:30px;max-width:640px}
+
+/* ===== Halaman 2: kartu latar belakang & tujuan ===== */
+.duo{display:flex;gap:28px;justify-content:center;flex-wrap:wrap;width:100%}
+.card{background:var(--grad);color:var(--white);border-radius:22px;padding:22px;width:min(100%,340px);
+  transition:transform .3s,box-shadow .3s}
+.card:hover{transform:translateY(-8px);box-shadow:0 18px 32px rgba(59,15,46,.35)}
+.card h3{background:var(--white);color:var(--plum);text-align:center;font-size:13px;font-weight:800;
+  border-radius:10px;padding:8px 10px}
+.card .line{display:block;height:3px;width:0;background:var(--white);border-radius:3px;margin:10px auto 14px;
+  transition:width .4s ease}
+.card:hover .line{width:80%}
+.card p{font-size:12.5px;line-height:1.7;text-align:justify}
+
+/* ===== Halaman 3: informasi umum ===== */
+#p3{padding-top:18px;padding-bottom:18px}
+#p3 .page-title{margin-bottom:6px}
+.info{text-align:center;max-width:720px}
+.info .big-logo{width:150px;max-width:60%;margin:0 auto 4px;display:block}
+.info table{margin:0 auto 10px;text-align:left;font-size:13px;border-collapse:collapse}
+.info td{padding:3px 8px;vertical-align:middle}
+.info td:first-child{font-weight:700;white-space:nowrap}
+.info .small-logo{height:28px;vertical-align:middle}
+.info .desc{font-size:13px;line-height:1.6;text-align:justify}
+
+/* ===== Halaman 4: tiga kartu aktivitas ===== */
+.trio{display:flex;gap:28px;justify-content:center;flex-wrap:wrap;width:100%}
+.act{background:var(--grad);color:var(--white);border-radius:22px;overflow:hidden;width:min(100%,220px);
+  text-align:center;transition:transform .3s,box-shadow .3s}
+.act:hover{transform:translateY(-8px) scale(1.03);box-shadow:0 18px 32px rgba(59,15,46,.35)}
+.act img{width:100%;height:150px;object-fit:cover;display:block;background:var(--blush)}
+.act h3{font-size:14px;font-weight:700;padding:18px 14px 12px}
+.act .nav-btn{margin-bottom:22px}
+.act .nav-btn{margin-bottom:22px;background:var(--white);color:var(--plum)}
+.act .nav-btn:hover{background:var(--blush)}
+
+/* ===== Halaman 5: terima kasih ===== */
+.thanks h2{font-size:clamp(32px,6vw,52px);font-weight:800;color:var(--plum);text-align:center;margin-bottom:28px}
+.thanks .box{background:var(--grad);color:var(--white);border-radius:22px;padding:26px 30px;max-width:680px;
+  font-size:13px;line-height:1.75;text-align:center}
+.thanks .box p+p{margin-top:12px}
+
+/* ===== Halaman deskripsi (detail) ===== */
+.detail .wrap{max-width:860px;margin:0 auto}
+.close-btn{background:var(--grad);color:var(--white);font-family:inherit;font-weight:700;font-size:12px;
+  border:0;border-radius:8px;padding:9px 20px;cursor:pointer;margin-bottom:20px;transition:transform .2s}
+.close-btn:hover{transform:translateY(-2px)}
+.detail h2{font-size:20px;font-weight:800;color:var(--plum);margin-bottom:14px}
+.detail h3{font-size:15px;font-weight:700;color:var(--plum);margin:22px 0 8px}
+.detail .shot{display:block;width:100%;height:auto;border:5px solid var(--plum);
+  border-radius:16px;margin:0 0 16px;background:var(--blush);
+box-shadow:0 10px 28px rgba(59,15,46,.25);}
+.detail p,.detail li{font-size:13.5px;line-height:1.75;text-align:justify}
+.detail p{margin-bottom:12px}
+.detail ul{padding-left:20px;margin:8px 0 18px}
+.detail li{margin-bottom:8px}
+.detail li b{color:var(--plum)}
+
+/* ===== Layar kecil ===== */
+@keyframes rise{from{opacity:0;transform:translateY(26px)}to{opacity:1;transform:translateY(0)}}
+.page.active .card,.page.active .act{animation:rise .6s ease backwards}
+.page.active .card:nth-child(2),.page.active .act:nth-child(2){animation-delay:.15s}
+.page.active .act:nth-child(3){animation-delay:.3s}
+@media(max-width:640px){
+  .topbar{padding:10px 16px}
+  .page{padding:24px 16px}
+  .footer{padding:12px 10px;grid-template-columns:auto 1fr auto;gap:6px}
+  .dot{width:24px;height:24px;font-size:10px;margin:0 6px}
+  .dot:not(:last-child)::after{width:12px}
+  .nav-btn{padding:8px 10px;font-size:11px}
+}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
